@@ -2,8 +2,8 @@
 <sbe:messageSchema xmlns:sbe="http://www.fixprotocol.org/ns/sbe"
                    package="gate_fex_ws_sbe"
                    id="1"
-                   version="1"
-                   semanticVersion="1.0.0"
+                   version="2"
+                   semanticVersion="1.1.0"
                    description="Gate FEX SBE Schema for WebSocket Market Data"
                    byteOrder="littleEndian">
 
@@ -333,7 +333,7 @@
             <field id="8" name="refr" type="int64" description="Refr"/>
 
             <field id="9" name="finishTime" type="int64" description="Finish time in microseconds"/>
-            <field id="10" name="updateId" type="int8" description="Update ID"/>
+            <field id="10" name="updateId" type="int8" description="Update ID clamped to int8. Full value is updateId64."/>
             <field id="11" name="updateTime" type="int64" description="Update time in microseconds"/>
 
             <field id="12" name="pointFeeExponent" type="int8" description="Point fee exponent"/>
@@ -362,6 +362,7 @@
             <field id="28" name="stopProfitPriceMantissa" type="int64" description="Stop profit price mantissa, use pxExponent"/>
             <field id="29" name="stopLossPriceMantissa" type="int64" description="Stop loss price mantissa, use pxExponent"/>
             <field id="30" name="user" type="int64" description="User ID"/>
+            <field id="31" name="updateId64" type="int64" sinceVersion="2" description="Full update id (JSON: update_id). updateId remains int8 and is clamped."/>
 
             <data id="200" name="contract" type="varString8" description="Contract (e.g., BTC_USDT)"/>
             <data id="201" name="role" type="varString8" description="Role"/>
